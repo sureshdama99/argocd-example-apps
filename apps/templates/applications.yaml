@@ -4,14 +4,14 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: {{ printf "example.%s" .name | quote }}
-  namespace: {{ .namespace | default "argocd" }}
+  namespace: argocd
   finalizers:
   - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: {{ .destination.namespace | default .name | quote }}
+    namespace: {{ .namespace | default .name | quote }}
     server: {{ $config.spec.destination.server | quote }}
-  project: {{ .project | default "default" }}
+  project: default
   source:
     path: {{ .path | default .name | quote }}
     repoURL: {{ $config.spec.source.repoURL }}
